@@ -6,9 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README: short intro, what is included, the demo GIF at the top, install
+  section, and direct links to each component and its live demo.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
+
 - `WishStar` component (`joypacket/wish-star`): a tiny star in a corner that
   shoots across the screen when clicked, leaves a trail and shows a random
   wish. Options for position, colour, trail (`sparkle`, `comet`, `rainbow`,
@@ -36,6 +42,7 @@ All notable changes to this project are documented here. The format follows
 First public release: **Pixel Pet**.
 
 ### Added
+
 - `PixelPet` component: a pixel pet that peeks over the edge of the page,
   sleeps when idle, wakes when clicked, and shows a happy face and a short
   message when clicked while awake. Only the head is clickable.
