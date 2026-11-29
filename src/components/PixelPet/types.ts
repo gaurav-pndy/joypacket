@@ -59,6 +59,17 @@ export type PixelPetProps<P extends PixelPetName = PixelPetName> = {
   className?: string;
   /** Called on every click, including the click that wakes the pet. */
   onInteract?: () => void;
+  /**
+   * React when a `WishStar` on the same page shoots across the screen: the
+   * pet wakes up, says something, and smiles when the star lands. Default
+   * `true`.
+   */
+  reactToWishes?: boolean;
+  /**
+   * What the pet says when a star launches. Replaces the built-in lines
+   * (`[]` means it reacts without speaking).
+   */
+  wishReactions?: string[];
 };
 
 /* ------------------------------------------------------------------ *

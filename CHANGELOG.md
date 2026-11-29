@@ -6,6 +6,31 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+### Added
+- `WishStar` component (`joypacket/wish-star`): a tiny star in a corner that
+  shoots across the screen when clicked, leaves a trail and shows a random
+  wish. Options for position, colour, trail (`sparkle`, `comet`, `rainbow`,
+  `pixel`, `none`), route (`arc`, `straight`, `wave`), flight time, optional
+  synthesized click sound, cooldown, idle twinkle and auto-launch.
+- The star is small and quiet while it waits (`size`, `restingOpacity`),
+  fades in after load (`appearAfter`) and lights up on hover or focus.
+- The flight has a charge-up, a natural speed curve, a soft glow, flickering
+  stardust that falls, and a landing with a ring and a flare. Respects
+  `prefers-reduced-motion` and is announced to screen readers.
+- Rare golden star (`goldenChance`, `goldenWishes`) with a bigger flight.
+- Smarter timing: `appearOnScroll` and a visit `limit` (session or day).
+- Landing spots avoid important content (`avoid`, `data-wish-avoid`).
+- Wishes can be links (`{ text, href }`) or copy-to-clipboard codes
+  (`{ text, code }`).
+- Louder, layered sound (whoosh and chime, with a soft limiter); `sound` can
+  be `{ launch, land }`; default `volume` is now `0.6`.
+- Link wishes are underlined with a ↗/→ arrow and copy-code wishes show a copy icon, so it is clear they can be clicked.
+- Touch: bigger tap target and a one-time pulse hint.
+- `PixelPet` reacts to wishes (`reactToWishes`, `wishReactions`).
+- Window events `joypacket:wish-launch` and `joypacket:wish-land`.
+
 ## [0.1.0] - 2026-11-27
 
 First public release: **Pixel Pet**.

@@ -33,7 +33,9 @@ function injectStyles(): Plugin {
       for (const file of Object.values(bundle)) {
         if (
           file.type === "chunk" &&
-          Object.keys(file.modules).some((id) => id.endsWith("PixelPet.tsx"))
+          Object.keys(file.modules).some(
+            (id) => id.endsWith("PixelPet.tsx") || id.endsWith("WishStar.tsx"),
+          )
         ) {
           file.code += snippet;
         }
@@ -49,8 +51,6 @@ export default defineConfig({
     injectStyles(),
     dts({
       include: ["src"],
-      // WishStar is not part of the published package yet.
-      exclude: ["src/wish-star.ts", "src/components/WishStar/**"],
       insertTypesEntry: true,
     }),
   ],
@@ -61,6 +61,7 @@ export default defineConfig({
         index: resolve(root, "src/index.ts"),
         "pixel-pet": resolve(root, "src/pixel-pet.ts"),
         pets: resolve(root, "src/pets.tsx"),
+        "wish-star": resolve(root, "src/wish-star.ts"),
       },
       formats: ["es"],
     },

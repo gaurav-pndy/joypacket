@@ -12,3 +12,19 @@ export type {
   PixelPetPalette,
 } from "./components/PixelPet/types";
 export type { PixelPetName, PixelPetVariant, PixelPetSlot } from "./components/PixelPet/pets";
+
+export {
+  WishStar,
+  WISH_STAR_DEFAULT_WISHES,
+  WISH_STAR_DEFAULT_GOLDEN_WISHES,
+  WISH_STAR_EVENTS,
+} from "./wish-star";
+export type {
+  WishStarProps,
+  WishStarPosition,
+  WishStarTrail,
+  WishStarPath,
+  WishStarWish,
+  WishStarLimit,
+  WishStarEventDetail,
+} from "./wish-star";

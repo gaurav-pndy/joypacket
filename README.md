@@ -75,6 +75,59 @@ Mood animations (blink, tail sway, bounce, breathing) come from CSS classes
 (`jp-pet-head`, `jp-pet-eyes`, `jp-pet-paws`, `jp-pet-tail`, ...) so a new
 pet only tags the parts it has.
 
+## Wish Star
+
+A tiny, quiet star waits at the edge of the page, like an easter egg. It fades
+in a moment after load and lights up when hovered. Click it and it charges up,
+shoots across the screen leaving a trail of falling stardust, and lands with a
+soft flash and a random wish. A few seconds later the star fades back in.
+
+![A star shoots across the page and lands a wish](https://raw.githubusercontent.com/gaurav-pndy/joypacket/main/docs/wish-star.gif)
+
+```tsx
+import { WishStar } from "joypacket/wish-star";
+
+<WishStar position="top-right" trail="rainbow" sound wishes={["Good luck!", "Have a great day"]} />
+```
+
+| Prop | Default | Notes |
+| --- | --- | --- |
+| `position` | `"top-right"` | Corner or edge spot, same names as the pet (`bottom-left`, `left-center`, ...). |
+| `size` / `offset` | `18` / `24` | Star width and distance from the screen edge, in px. |
+| `restingOpacity` | `0.6` | How visible the star is while it waits (0 to 1). It lights up fully on hover and focus. |
+| `appearAfter` | `1500` | Ms before the star fades in after load, so it is found rather than shown. `0` for right away. |
+| `appearOnScroll` | – | Fraction of the page (0 to 1) the visitor must scroll before the star appears. Combine with `appearAfter` (either one arms it); use `appearAfter={null}` for scroll only. |
+| `limit` / `storageKey` | – | `{ per: "session" \| "day", max }` caps how many wishes a visitor gets; once reached the star stays away. Counted in `sessionStorage`/`localStorage` under `storageKey` (default `"joypacket-wish"`). |
+| `avoid` | content selector | Landing spots avoid links, buttons, headings, images, etc. Pass your own selector, or `false` to land anywhere. Add `data-wish-avoid` to any element to protect it. |
+| `wishes` | built-in list | Strings, or `{ text, href }` (a link) or `{ text, code }` (click to copy). One is picked at random, never the same twice in a row. `[]` flies without a message. Only http(s), mailto, tel and relative links are allowed. |
+| `goldenChance` / `goldenWishes` | `0.1` | Chance that a launch is a rare golden star with a bigger show, a fuller chime and its own wishes. `0` disables. |
+| `wishDuration` | `4500` | How long the wish stays, in ms. |
+| `color` | `"#ffd84d"` | Star colour (`#rgb`/`#rrggbb`). |
+| `trail` | `"sparkle"` | `sparkle`, `comet`, `rainbow`, `pixel` or `none`. |
+| `trailColors` | by trail | Your own trail colours (hex). |
+| `path` | `"arc"` | The route: `arc`, `straight` or `wave`. |
+| `duration` | `1900` | Flight time in ms. |
+| `sound` | `false` | `true` plays a layered whoosh and chime (synthesized, no file to load); a string is the URL of your own sound, or `{ launch, land }` for one each. Only real clicks make sound, and browsers need a click first. |
+| `volume` | `0.6` | 0 to 1. |
+| `cooldown` | `5000` | Ms after landing before the star returns. |
+| `twinkleEvery` | `8000` | Ms between idle twinkles, `null` for none. |
+| `autoLaunchEvery` | `null` | Let the star launch by itself: a number of ms or a `[min, max]` range. Auto-launches are silent. |
+| `zIndex` | `9999` | |
+| `onWish` | – | Called with the wish text and `{ golden, href }` when it appears. |
+
+Theme the wish with CSS variables on the star or any parent:
+`--jp-wish-bg`, `--jp-wish-ink` and `--jp-wish-accent`.
+
+On touch screens the star gives a single gentle pulse as a hint and has a
+44px tap target. The star also announces itself to `PixelPet` (through the
+`joypacket:wish-launch` and `joypacket:wish-land` window events), so a pet on
+the same page looks up and reacts; turn that off with `reactToWishes={false}`
+or set your own lines with `wishReactions`.
+
+With `prefers-reduced-motion` the star does not fly: the wish simply appears
+next to it. The wish is announced to screen readers, and the star is a real
+keyboard-focusable button.
+
 ## Accessibility
 
 - The pet's head is a real `<button>` (keyboard focusable, Enter/Space work,
@@ -83,6 +136,8 @@ pet only tags the parts it has.
 - Messages are announced to screen readers through a polite live region; the
   visual bubble itself is hidden from assistive tech so nothing is read twice.
 - `prefers-reduced-motion` turns the animations off.
+- Wish Star works the same way: a focusable button labelled "Make a wish", and
+  the wish goes through a live region.
 
 ## Development
 

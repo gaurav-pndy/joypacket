@@ -22,6 +22,16 @@ import "./PixelPet.css";
 
 const pct = (units: number) => `${(units / PET_CANVAS) * 100}%`;
 
+import { WISH_STAR_EVENTS, type WishStarEventDetail } from "../WishStar/events";
+
+const LAUNCH_REACTIONS = [
+  "Ooh, a shooting star!",
+  "Did you see that?!",
+  "Is that a wish?",
+  "Make one for me too!",
+];
+const GOLDEN_REACTIONS = ["A GOLDEN one!!", "Wow, so rare!", "Quick, wish for treats!"];
+
 // useLayoutEffect warns during server rendering, so fall back to useEffect.
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -56,6 +66,8 @@ export function PixelPet<P extends PixelPetName = "cat">({
   sleepAfter = 30000,
   className = "",
   onInteract,
+  reactToWishes = true,
+  wishReactions,
 }: PixelPetProps<P>) {
   const definition = (PETS[pet] ?? PETS.cat) as PixelPetDefinition;
   const variantName =
@@ -96,6 +108,34 @@ export function PixelPet<P extends PixelPetName = "cat">({
     const timer = window.setTimeout(() => setMood("sleeping"), sleepAfter);
     return () => window.clearTimeout(timer);
   }, [mood, sleepAfter]);
+
+  // A WishStar on the page shooting by gets the pet's attention.
+  const reactionsKey = JSON.stringify(wishReactions ?? null);
+  useEffect(() => {
+    if (!reactToWishes) return;
+    let calm = 0;
+    const onLaunch = (event: Event) => {
+      const golden = (event as CustomEvent<WishStarEventDetail>).detail?.golden === true;
+      const pool = wishReactions ?? (golden ? GOLDEN_REACTIONS : LAUNCH_REACTIONS);
+      setMood("curious");
+      if (pool.length) setMessage(pool[Math.floor(Math.random() * pool.length)]);
+      // Without a pointer on it, settle down again after a moment.
+      window.clearTimeout(calm);
+      calm = window.setTimeout(
+        () => setMood((m) => (m === "curious" && !hovering.current ? "idle" : m)),
+        2800,
+      );
+    };
+    const onLand = () => setMood("happy");
+    window.addEventListener(WISH_STAR_EVENTS.launch, onLaunch);
+    window.addEventListener(WISH_STAR_EVENTS.land, onLand);
+    return () => {
+      window.clearTimeout(calm);
+      window.removeEventListener(WISH_STAR_EVENTS.launch, onLaunch);
+      window.removeEventListener(WISH_STAR_EVENTS.land, onLand);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reactToWishes, reactionsKey]);
 
   // The happy face is brief; go back to whatever the pointer is doing.
   useEffect(() => {
