@@ -84,6 +84,14 @@ export default function Demo() {
           >
             GitHub ↗
           </a>
+          <a
+            className="gh"
+            href="https://www.npmjs.com/package/joypacket"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            npm ↗
+          </a>
         </div>
       </header>
 
